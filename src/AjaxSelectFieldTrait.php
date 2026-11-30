@@ -47,9 +47,12 @@ trait AjaxSelectFieldTrait
      */
     public function search(HTTPRequest $request): HTTPResponse
     {
+        if (! $this->searchCallback) {
+            return HTTPResponse::create()->setStatusCode(404);
+        }
+
         $searchResults = ($this->searchCallback)($request->getVar('query'), $request);
         $response = HTTPResponse::create();
-        $response->addHeader('Access-Control-Allow-Origin', '*');
         $response->addHeader('Content-Type', 'application/json');
 
         return $response->setBody(json_encode($searchResults));

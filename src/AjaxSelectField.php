@@ -70,7 +70,7 @@ class AjaxSelectField extends FormField
                 'id' => $this->ID(),
                 'name' => $this->getName(),
                 'value' => $this->getValueForComponent(),
-                'lang' => substr(Security::getCurrentUser()->Locale, 0, 2),
+                'lang' => substr((string) Security::getCurrentUser()?->Locale, 0, 2),
                 'config' => [
                     'minSearchChars' => $this->minSearchChars,
                     'searchEndpoint' => $this->searchEndpoint ?: $this->Link('search'),
@@ -80,7 +80,7 @@ class AjaxSelectField extends FormField
                     'idOnlyMode' => $this->idOnlyMode,
                 ],
             ]
-        );
+        , JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_TAG | JSON_HEX_AMP);
     }
 
     /**
